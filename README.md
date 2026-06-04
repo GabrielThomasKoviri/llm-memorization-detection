@@ -36,7 +36,6 @@ Built using **Flask**, **PyMuPDF**, **Librosa**, **ImageHash**, and **NumPy**, t
 
 * Training data is processed once and cached
 * Improves performance for repeated executions
-* Cache file is automatically generated during runtime
 
 ### Runtime Files
 
