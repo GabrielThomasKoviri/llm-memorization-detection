@@ -1,0 +1,260 @@
+/* static/style.css */
+
+/* --- General Body & Background --- */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Removed the @import for 'Inter' as requested previously */
+    
+    /* Original subtle gradient for depth */
+    background: linear-gradient(135deg, #eef2f7, #f4f7f9);
+    
+    /* Added a background image for LLM aesthetic */
+    background-image: url('/static/images/background.png');
+    background-size: cover; /* Covers the entire body */
+    background-position: center center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents tiling */
+    background-attachment: fixed; /* Keeps image fixed during scroll */
+    
+    /* This color is a fallback and will blend with the transparent image */
+    background-color: #eef2f7; /* Primary background color */
+
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Main Container & Frosted Glass Effect --- */
+.container {
+    /* === KEY CHANGES ARE HERE === */
+    /* CHANGED: From semi-transparent to fully transparent */
+    background-color: transparent;
+    /* CHANGED: Increased blur from 10px to 25px for a stronger effect */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px); /* For Safari browser support */
+    
+    padding: 40px 50px;
+    border-radius: 16px;
+    
+    /* CHANGED: Adjusted shadow and border to better suit the glass look */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    
+    /* Animation remains the same */
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeInContainer 0.5s ease-out forwards;
+}
+
+@keyframes fadeInContainer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Header Typography --- */
+header h1 {
+    color: #ff0015;
+    margin-bottom: 15px;
+    font-size: 2.4em;
+    letter-spacing: -1px; /* Tighter spacing for a modern look */
+}
+
+header p {
+    color: #ffffff;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* --- Input Fields (Textarea & File) --- */
+textarea, input[type="file"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 20px;
+    box-sizing: border-box;
+    /* Smooth transitions for focus effects */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fafbfc;
+}
+
+/* Added a clear "focus" state for better UX */
+textarea:focus, input[type="file"]:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+textarea {
+    height: 150px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    margin-top: 15px;
+}
+
+/* --- Separator Styling --- */
+.separator {
+    color: #aaa;
+    font-weight: 500;
+    margin: 20px 0;
+    /* Added lines to make the "OR" separator more distinct */
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.separator::before, .separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.separator:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.separator:not(:empty)::after {
+    margin-left: .5em;
+}
+
+
+/* --- Button Styling --- */
+button {
+    /* Added a gradient and a stronger font weight */
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    /* Transitions and shadow for a 3D, interactive feel */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+button:hover {
+    /* Lift effect on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Results Area --- */
+#result-area {
+    margin-top: 40px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    border-width: 1px;
+    border-style: solid;
+}
+/* Softer, more pleasing colors for results */
+#result-area.memorized {
+    background-color: #fff4f4;
+    border-color: #ffcdd2;
+}
+#result-area.not-memorized {
+    background-color: #f1f9f2;
+    border-color: #c8e6c9;
+}
+
+#result-title {
+    margin-top: 0;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+#result-title.memorized { color: #d32f2f; }
+#result-title.not-memorized { color: #388e3c; }
+
+.result-details p {
+    margin: 10px 0;
+    font-size: 1.05em;
+}
+
+.result-details strong {
+    color: #1a253c;
+}
+
+/* --- Snippet Blockquote --- */
+blockquote {
+    background-color: #ffffff;
+    /* Used the primary blue for the accent border */
+    border-left: 5px solid #007bff;
+    padding: 15px 20px;
+    margin: 15px 0 0 0;
+    font-style: italic;
+    color: #555;
+    word-wrap: break-word;
+    text-align: left;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 0 8px 8px 0; /* Nicer rounded corners */
+}
+
+/* --- General & Utility Classes --- */
+.hidden { display: none; }
+
+.spinner {
+    border: 4px solid rgba(0,0,0,0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border-left-color: #007bff;
+    /* Changed to linear for a smoother, continuous spin */
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-text {
+    color: #c62828;
+    font-weight: 500;
+}
+
+/* --- Matched Image Display --- */
+#matched-image-container {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #fdfdfd;
+}
+
+#matched-image {
+    max-width: 100%; /* Makes image responsive inside its container */
+    max-height: 500px;
+    height: auto;
+    display: block;
+    margin: 15px auto 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Nicer shadow */
+}

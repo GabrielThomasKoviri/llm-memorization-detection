@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+.env
+training_cache.json
+temp_uploads/
+uploads/

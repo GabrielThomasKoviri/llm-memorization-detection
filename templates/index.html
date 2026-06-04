@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorization Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Memorization Detector</h1>
+            <p>Enter text or upload a file to check if it matches content from the training dataset.</p>
+        </header>
+
+        <main>
+            <div class="input-area">
+                <textarea id="text-input" placeholder="Paste your text here..."></textarea>
+                <div class="separator">OR</div>
+                <input type="file" id="file-input">
+            </div>
+            <button id="check-btn">Check for Memorization</button>
+        </main>
+
+        <footer>
+            <div id="result-area" class="hidden">
+                <h2 id="result-title"></h2>
+                <div class="result-details">
+                    <p><strong>Similarity Score:</strong> <span id="score"></span></p>
+                    <p><strong>Detection Method:</strong> <span id="method"></span></p>
+                    <div id="match-info" class="hidden">
+                        <p><strong>Matched Source:</strong> <span id="source"></span></p>
+
+                       
+                        <p><strong>Matched Content Snippet:</strong></p>
+                        <blockquote id="snippet"></blockquote>
+                        
+                        <div class="matched-image-container hidden" id="matched-image-container">
+                            <p><strong>Matched Image:</strong></p>
+                            <img id="matched-image" src="" alt="Matched Training Data Image" class="hidden">
+                        </div>
+                         <button id="view-screen-btn" class="hidden">View Full Screen</button> 
+
+                    </div>
+                </div>
+            </div>
+            <div id="spinner" class="spinner hidden"></div>
+            <p id="error-message" class="error-text hidden"></p>
+        </footer>
+    </div>
+
+    <div id="fullscreen-modal" class="fullscreen-modal hidden">
+        <header class="modal-header">
+            <h2><span>Matched Content</span> (Full Screen)</h2>
+            <button id="exit-fullscreen-btn">Exit Full Screen</button>
+        </header>
+        <div id="fullscreen-content" class="fullscreen-content">
+            </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
